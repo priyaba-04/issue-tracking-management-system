@@ -92,6 +92,11 @@ public class AuthController {
 
         String token = jwtService.generateToken(user.getUsername());
 
-        return new LoginResponse(token, "Login successful");
+        return new LoginResponse(
+                token,
+                "Login successful",
+                user.getUsername(),
+                user.getRole()
+        );
     }
 }
